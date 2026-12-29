@@ -1,0 +1,975 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1in,left=1.02in,right=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern,microtype,xcolor,titlesec}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{ink}{HTML}{142637}
+\definecolor{teal}{HTML}{006458}
+\definecolor{quiet}{HTML}{415F72}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Willy Nilsson},pdfdisplaydoctitle}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.25pt}
+\setlength{\emergencystretch}{1.45em}
+\setlength{\jot}{3pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{research}{7pt plus 2pt minus 2pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.46em}{}
+\theoremstyle{research}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\D}{\Delta}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={From curvature at one scale to full curvature}}
+\title{From curvature at one scale to full curvature}
+\author{Willy Nilsson}
+\date{December 2026}
+\begin{document}
+\color{ink}
+\begin{center}
+{\small\sffamily\bfseries\color{teal} BANACH SPACE GEOMETRY \qquad OPERATOR INEQUALITIES\par}
+\vspace{11pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{navy}From curvature at one scale\\to full curvature\par}
+\vspace{11pt}
+{\large\bfseries Willy Nilsson\par}
+\vspace{3pt}
+{\small\color{quiet}Independent researcher \quad $\cdot$ \quad December 2026\par}
+\end{center}
+\begin{abstract}
+We give an affirmative answer to both versions of Pisier's
+Problem 2.2. If a space has a curved norm, every equivalent uniformly convex
+norm is fully curved. Such norms can approximate the original norm
+in arbitrarily small distortion.
+The argument combines James's criterion with a finite factorization
+of regular contractions. A near extremizer for a matrix in a uniformly
+convex space is nearly fixed by the product of its scalar adjoint
+and itself. Taking powers then transfers a strict gap at one scale
+to every scale below one. If the space and its dual admit norms of
+convexity powers $q$ and $r$, the approximating norm can be
+chosen so that the gap at scale $t$ is bounded below by a positive
+multiple of $(1-t)^{q(1-1/r)}$.
+This power is sharp for a fixed norm of convexity power $q$.
+The estimate also holds with exponent $q/p$ under Markov type $p$
+in place of the dual renorming assumption. At the opposite endpoint
+we compute the curvature modulus on a family of binary tree spaces.
+Its critical power and the loss at that power reflect martingale
+type even when the Markov type exponent is strictly larger.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} Curved Banach spaces, regular contractions, uniform convexity, renorming.}
+
+\section{Statement}
+For a real or complex Banach space $X$, use Pisier's finite matrix
+formula \cite[(2.2)]{P}
+\[
+ \D_X(t)=\sup\{\norm{T_X}: \norm T\le t,\ \norm T_{\reg}\le1\},
+ \qquad T_X=T\otimes I_X .
+\]
+The supremum runs over finite square scalar matrices of all orders,
+with the scalar field of $X$. The norms are on $\ell_2^n$ and
+$\ell_2^n(X)$ respectively, and $\norm T_{\reg}=\norm{(|T_{ij}|)}$.
+In particular $\norm{T_X}\le\norm T_{\reg}$ by the triangle inequality.
+A space is curved if $\D_X(s)<1$ at some $0<s<1$, fully curved if
+this holds at every such $s$, and uniformly curved if $\D_X(t)\to0$
+as $t\downarrow0$.
+
+\begin{thm}\label{main}
+If $X$ is curved, then for every $\eta>0$ there is a uniformly convex,
+fully curved norm $N$ satisfying
+$\|x\|\le N(x)\le(1+\eta)\|x\|$.
+In fact every equivalent uniformly convex norm on $X$ is fully
+curved.
+\end{thm}
+
+Uniform curvature implies curvature. Thus the theorem addresses the
+weaker hypothesis of mere curvature in \cite[Problem 2.2, p.~14]{P}.
+It does not prove decay at zero from a single gap, nor any power
+law at zero. Problems 2.3 and 2.4 are separate. The renorming proviso matters
+even in dimension two. In the max norm on the plane the matrix
+$2^{-1}\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$
+has regular norm one and scalar norm $1/\sqrt2$. It preserves the
+sum of squared norms on the pair $(1,1),(1,-1)$, although every
+fixed finite-dimensional space is uniformly curved by comparison
+with Hilbert space \cite[pp.~13--14]{P}.
+
+\paragraph{Related arguments.}
+For a metric spectral estimate, Naor \cite[Theorem~4.13]{Naor} uses
+a gap below $1/2$ and powers of stochastic matrices. Hamad
+\cite[Corollary~6.2]{Hamad} uses entrywise domination and telescoping
+of powers for a graph construction related to Problem 2.4.
+In the present problem the initial gap may be arbitrarily small
+and the matrices need not be positive. The key step is to turn
+a near norm-preserving vector for $T$ into a near fixed vector for
+$T^*T$ with no loss in the regular norm bound. Section~\ref{sec:quant}
+pairs the resulting difference with a sequence of dual differences.
+The power of the iteration length is related to the growth estimate
+for reversible Markov chains of Naor, Peres, Schramm and Sheffield
+\cite[Theorem~4.4]{NPSS}. Here we work directly with the complex
+or real matrices and their scalar adjoints.
+
+\section{Why a single gap implies superreflexivity}
+\begin{lem}
+If $X$ is not superreflexive then $\D_X(t)=1$ for every $0<t<1$.
+\end{lem}
+\begin{proof}
+We use the equivalence of superreflexivity and $J$-convexity
+\cite[Theorem~1]{W}, on the underlying real space when necessary.
+For each fixed $n\ge2$ and $0<\epsilon<1$ choose unit ball vectors $x_j$
+such that for each $1\le i\le n$
+\[
+ \norm{\sum_{j\le i}x_j-\sum_{j>i}x_j}>n-\epsilon .
+\]
+Use tolerance $\epsilon/(2n)$ in the definition of $J$-convexity.
+A real norming functional $f_i$ of this sum gives
+$f_i(x_j)>1-\epsilon$ for $j\le i$ and
+$-f_i(x_j)>1-\epsilon$ for $j>i$, since each signed term is at most one.
+
+Let $H_{ij}=1/(i-j)$ off the diagonal and zero on it.
+Then $\norm H\le\pi$. Indeed $H$ is a finite compression in the
+exponential basis of multiplication on $L_2(0,2\pi)$ by
+$\mathrm i(\pi-u)$, with Fourier coefficients $1/k$ for $k\ne0$
+and zero mean. Put $B=(|H_{ij}|)$ and choose a nonnegative Euclidean
+unit vector $a$ maximizing $\norm{Ba}_2$. Testing $H_X$ on
+$(a_j x_j)_j$ and applying $f_i$ in row $i$ gives
+$\norm{H_X}\ge(1-\epsilon)\norm B$. Letting $\epsilon\downarrow0$
+gives equality with the regular norm. On the other hand
+\[
+ \norm B\ge n^{-1}\sum_{ij} B_{ij}
+ =2\sum_{k=1}^{n-1}1/k-2(n-1)/n\longrightarrow\infty .
+\]
+Thus $H/\norm B$ has arbitrarily small scalar norm and amplified
+norm one. The choice of $n$ precedes the limit in $\epsilon$.
+\end{proof}
+Pisier already uses the discrete Hilbert transform after Problem 2.3.
+The point here is exact saturation of the regular norm, needed when
+the gap is arbitrarily small.
+
+\section{Reversing a near equality}
+Write $\delta_E(u)$ for the modulus of uniform convexity defined
+using the closed unit ball. For uniformly convex $X$, set
+$\delta=\delta_{\ell_2(X)}$, positive at every positive argument
+up to two. To recall why, if two unit ball sequences have midpoint
+norm tending to one, their lists of coordinate norms converge to
+each other in $\ell_2$ by the scalar parallelogram law. Replace
+each coordinate length by the smaller of the two, at cost tending
+to zero. At indices where the two remaining directions differ by
+at least $v>0$, the midpoint length is at most $1-\delta_X(v)$
+times the common length. Thus the sum of squared lengths on those
+indices tends to zero. Elsewhere the difference has norm at most
+$v$ in the sum. Let $v$ decrease to zero.
+
+\begin{lem}\label{gap}
+Suppose $X\ne0$ is uniformly convex and $\D_X(s)\le b<1$.
+For $0<t<1$ and any positive integer $k$ with $t^{2k}\le s$,
+\[
+ \D_X(t)\le 1-\delta\big((1-b)/k\big).
+\]
+\end{lem}
+\begin{proof}
+Take $T$ in the definition of $\D_X(t)$. We may suppose
+$\norm T_{\reg}<1$ by first multiplying by scalars increasing to one.
+Write $M=(|T_{ij}|)$. Choose strictly positive vectors $a,b'$ with
+$Mb'\le a$ and $M^\top a\le b'$. For example, apply
+$(I-\left(\begin{smallmatrix}0&M\\M^\top&0\end{smallmatrix}\right))^{-1}$
+to the all-ones vector and use its Neumann series.
+
+On a common coordinate space indexed by pairs $(i,j)$ and two
+disjoint sets of spare coordinates, define scalar maps $U,V$ by
+\[
+ (Ux)_{ij}=\operatorname{phase}(T_{ij})\sqrt{M_{ij}a_i/b'_j}\,x_j,
+ \qquad
+ (Vy)_{ij}=\sqrt{M_{ij}b'_j/a_i}\,y_i .
+\]
+Use phase one at zero. Within each map the columns have disjoint
+supports and squared norms at most one. Complete each column to
+norm one using its own spare coordinate, with the two sets of
+spares disjoint. Thus $U^*U=V^*V=I$ and $V^*U=T$.
+Both maps amplify isometrically, and both scalar adjoints amplify
+contractively by Cauchy--Schwarz on the disjoint supports.
+No Banach space adjoint on $X$ is involved. For the related
+classical dilation method see Le Merdy and Xu
+\cite[proof of Theorem~3.1]{LMX}.
+
+Suppress the amplification subscripts and take a unit vector $x$
+in $\ell_2^n(X)$. Put $y=Tx$, $R=T^*T$. Then
+\[
+ \norm{(Ux+Vy)/2}\ge\norm{V^*(Ux+Vy)/2}=\norm y,\qquad
+ \norm{Ux-Vy}\ge\norm{x-Rx}.
+\]
+As scalar matrices $\norm{R^k}\le t^{2k}$ and
+$\norm{R^k}_{\reg}\le1$ by entrywise domination under products.
+Consequently the amplified $R^k$ has norm at most $b$.
+Since the amplified $R$ is a contraction,
+\[
+ 1-b\le\norm{x-R^kx}\le k\norm{x-Rx}.
+\]
+Both $Ux$ and $Vy$ lie in the unit ball of a finite coordinate
+subspace of $\ell_2(X)$. The two midpoint inequalities and the
+definition of $\delta$ prove the claim.
+\end{proof}
+
+\section{Renorming}
+\begin{proof}[Proof of Theorem~\ref{main}]
+The zero space is immediate. Choose $s$ with $\D_X(s)<1$.
+By the first lemma and the uniformly convex renorming theorem
+of Enflo \cite{E}, there is an equivalent uniformly convex norm
+$Q\le\|\cdot\|$. In the complex case a real renorming can be made
+complex homogeneous by taking the supremum of its rotations.
+Indeed the rotated norms have common comparison constants and
+a common modulus, so separation in the supremum norm forces uniform
+separation in every rotated norm.
+
+For $h>0$ put $N(x)=\|x\|+hQ(x)$. This norm is uniformly convex.
+To see this, suppose $N(x)=N(y)=1$ along a sequence with
+$N((x+y)/2)\to1$. The triangle deficits for both summands are
+nonnegative, so $Q(x)+Q(y)-Q(x+y)\to0$. The lengths $Q(x),Q(y)$
+are bounded below uniformly. The deficit is at least
+\[
+ \min(Q(x),Q(y))\big(2-Q(x/Q(x)+y/Q(y))\big)
+\]
+by subtracting the excess length along the longer vector.
+Uniform convexity of $Q$ makes the normalized directions converge
+to one another in $Q$ and hence in $N$. Their $N$-lengths are
+$1/Q(x)$ and $1/Q(y)$, so the lengths also converge to each other.
+Thus $N(x-y)\to0$. This sphere criterion implies the ball criterion
+by normalizing any nearly extremal pair.
+
+Since $\|x\|\le N(x)\le(1+h)\|x\|$ we have
+$\D_{(X,N)}(s)\le(1+h)\D_X(s)$. Choose $h\le\eta$ so small that
+this remains below one. Lemma~\ref{gap} gives full curvature.
+
+To see the stronger assertion, let $N$ be any equivalent uniformly
+convex norm. Scale the original curved norm $A$ so that
+$\gamma N\le A\le N$ for some $\gamma>0$. Put $b=\D_A(s)<1$.
+For any $N$-unit tuple $x$, the proof of Lemma~\ref{gap} still gives
+\[
+  \|x-R^k x\|_{\ell_2(N)}
+   \ge (1-b)\|x\|_{\ell_2(A)}\ge\gamma(1-b) .
+\]
+Thus the same proof with $\gamma(1-b)$ in place of $1-b$ gives a
+strict gap in $N$ at each $t$. This argument for passing between
+equivalent norms also appears in the broader project draft
+\cite{CurvedDraft}.
+\end{proof}
+
+\section{A quantitative gap near one}
+\label{sec:quant}
+A dual estimate improves the power obtained by simply counting steps
+in Lemma~\ref{gap}. Say that a norm $A$ has convexity power $q$ if
+$\delta_A(d)\ge a d^q$ for $0\le d\le 2$ and some $a>0$.
+
+\begin{thm}\label{qgap}
+Suppose $X\ne0$ is curved and admits an equivalent norm of convexity
+power $q\ge2$. Suppose also that $X^*$ admits one of convexity power
+$r\ge2$. For every $\eta>0$ the norm $N$ in Theorem~\ref{main} can
+be chosen so that
+\[
+  1-\D_{(X,N)}(t)\ \ge\ C(1-t)^{q(1-1/r)}
+       \qquad(0<t<1)
+\]
+for a constant $C>0$. If the given curved norm already has convexity
+power $q$, the estimate holds in that norm.
+\end{thm}
+The exponents can always be chosen finite, by superreflexivity,
+its stability under duality and Pisier's renorming theorem
+\cite[Theorem~3.37]{IHP}. The two auxiliary norms need not be dual
+to one another. The estimate concerns the gap near one. It gives
+no rate of decay for $\D$ at zero.
+
+\subsection{Passing the power to the sum}
+Take $A=\|\cdot\|$ and $c A\le Q\le A$ with convexity power $q$ and
+constant $a$. If a real renorming is used on a complex space, taking
+the supremum of its rotations preserves the power, since the norms of
+any difference in all rotations are at least $c$ times that supremum.
+Adjust $a$ accordingly. With $N=A+hQ$ as above put $\lambda=c/(1+h)$.
+For $N$-unit vectors $x=\alpha u$, $y=\beta v$ with $Q(u)=Q(v)=1$
+we have $\lambda\le\alpha,\beta\le1$ and
+\[
+ N(x-y)\le\alpha\big(N(u-v)+|N(u)-N(v)|\big)
+           \le 2Q(u-v)/\lambda.
+\]
+Indeed $\alpha N(u)=\beta N(v)=1$. By the triangle deficit for $Q$,
+\[
+  1-N((x+y)/2)\ge h\lambda a(\lambda/2)^q N(x-y)^q .
+\]
+When using the original norm its assumed power bound gives this
+conclusion directly with its own constant.
+
+Here is the passage from a sphere estimate of this form with constant
+$A_0>0$ to the ball of $\ell_2(N)$. For two vectors at distance $d$
+in the ball, write $s_i,t_i$ for their coordinate lengths,
+$m_i=\min(s_i,t_i)$, and $d_i$ for the distance of the two unit
+directions in coordinate $i$ (zero if $m_i=0$). Put
+$J=\|s-t\|_2$ and $W^2=\sum_i m_i^2d_i^2$. Then $d\le J+W$.
+The midpoint length in coordinate $i$ is at most
+$(s_i+t_i)/2-m_i A_0d_i^q$. Relative to the squared scalar midpoint
+this saves at least $m_i^2 A_0d_i^q$, by factoring the difference
+of squares. Thus the squared norm of the midpoint is at most
+\[
+  1-J^2/4-A_0\sum_i m_i^2d_i^q\le1-J^2/4-A_0 W^q,
+\]
+by the parallelogram law and $\sum m_i^2\le1$. Since $J$ or $W$ is
+at least $d/2$ and $d/2\le1$, we obtain convexity power $q$ with
+constant $a_0=2^{-q-1}\min(1/4,A_0)$. The same argument applies to
+any auxiliary norm on the dual.
+
+\subsection{Pairing the two defects}
+\begin{proof}[Proof of Theorem~\ref{qgap}]
+Let $N$ be as just constructed with $\D_{(X,N)}(s)\le b<1$, and
+choose $L$ on $X^*$ of convexity power $r$, scaled so that
+$c_* N^*\le L\le N^*$ for some $c_*>0$. Write $a_0,a_*$ for
+the power constants on $\ell_2(N),\ell_2(L)$ respectively.
+Use $T,U,V,R$ from Lemma~\ref{gap}, again taking strict regular
+contractions by approximation. For the scalar matrix $D=U-VT$,
+\[
+  D^* D=I-R,\qquad
+  a_0\|Dx\|_{\ell_2(N)}^q\le1-\|Tx\|_{\ell_2(N)}
+\]
+for every unit $x$ in $\ell_2^n(N)$. The second assertion follows
+from the midpoint estimate in that lemma. All matrices act on
+the tuple index.
+
+Choose $k$ as in Lemma~\ref{gap}. Take a norming functional $g$ of
+norm one in $\ell_2^n(N^*)$ for $(I-R^k)x$. Use the bilinear pairing
+$\langle z,g\rangle=\sum_i g_i(z_i)$ also over the complex field.
+Set $g_j=\overline R^{\,j}g$, with bars denoting entrywise conjugation.
+Use $\ell_2(L)$ norms in the next display. Since
+$\|\overline{T}^{\,*}\|\le1$ on this sum and $\|g_j\|\le1$,
+the same midpoint estimate for the conjugate matrices gives
+\[
+ a_*\|\overline D g_j\|^r
+ \le \|g_j\|-\|\overline T g_j\|
+ \le \|g_j\|-\|g_{j+1}\|.
+\]
+For the first inequality normalize $g_j$ when nonzero and multiply
+by $\|g_j\|^r\le\|g_j\|$. Summing gives
+$\sum_{j<k}\|\overline D g_j\|^r\le1/a_*$. Since
+$R^\top=\overline R$ and $D^*=\overline D^{\,\top}$, we have
+\begin{align*}
+ 1-b &\le \langle (I-R^k)x,g\rangle
+       =\sum_{j=0}^{k-1}\langle Dx,\overline D g_j\rangle\\
+ &\le c_*^{-1}\|Dx\|_{\ell_2(N)}\, k^{1-1/r}a_*^{-1/r}.
+\end{align*}
+Here we take absolute values term by term in the last step. With
+$k=\lceil \log(1/s)/(2\log(1/t))\rceil$, we have
+$k\le(1+\tfrac12\log(1/s))/(1-t)$. Combining the bounds and
+taking the supremum proves the theorem with
+\[
+ C=\frac{a_0\big(c_*a_*^{1/r}(1-b)\big)^q}
+         {(1+\tfrac12\log(1/s))^{q(1-1/r)}} .
+\]
+\end{proof}
+
+For a space isomorphic to Hilbert space one can take $q=r=2$
+in the renorming assertion, so the gap is linear. This order cannot
+be improved, since the one-dimensional scalar matrix $[t]$ gives
+$\D_{(X,N)}(t)\ge t$.
+
+\section{A bound using Markov type}
+\label{sec:mt}
+The exponent can also be expressed using a test on reversible walks.
+This permits a larger choice of $p$ when Markov type is better than
+martingale type. No smooth renorming at the Markov exponent is needed.
+
+For $1<p\le2$, write $M_p(X)$ for the least $M$ such that
+\[
+  \mathbb E\|f(Z_k)-f(Z_0)\|^p
+      \le M^p k\,\mathbb E\|f(Z_1)-f(Z_0)\|^p
+\]
+for every finite stationary reversible Markov chain $Z$, every map
+$f$ into $X$ and every integer $k\ge1$ \cite{Ball,NPSS}.
+This is the fixed-time formulation. Finiteness is unchanged by
+equivalent norms. We refer to \cite{Separation} for examples where
+Markov and martingale type have different critical exponents. We
+make no curvature assumption about those examples here.
+
+\begin{thm}\label{markov}
+Let $A$ be a curved norm on $X\ne0$ with $M_p(X,A)<\infty$.
+If an equivalent norm has convexity power $q$, then for each
+$\eta>0$ there is a norm $A\le N\le(1+\eta)A$ with
+\[
+  1-\D_{(X,N)}(t)\ge C(1-t)^{q/p}\qquad (0<t<1)
+\]
+for some $C>0$ that may depend on $N$. If $A$ itself has convexity
+power $q$, one can take $N=A$.
+\end{thm}
+
+\subsection{The cost of a long step}
+Let $F$ be any map from the states of a finite stationary reversible
+chain to $X$. Write $d_j=\|F(Z_j)-F(Z_0)\|$ and
+$V=\mathbb E\|F(Z_0)\|^2$. We first show
+\begin{equation}\label{weighted:step}
+ \mathbb E d_k^2\le C_p M_p(X)^p k\,
+      (\mathbb E d_1^2)^{p/2} V^{1-p/2}.
+\end{equation}
+The cases $V=0$ and $p=2$ are immediate. For $p<2$ let
+$H(z)=\|z\|^{2/p-1}z$, with $H(0)=0$.
+Put $a=2/p$. For $\|z\|=u\ge v=\|w\|$,
+\[
+  \tfrac12 u^{a-1}\|z-w\|
+  \le \|H(z)-H(w)\|\le 2u^{a-1}\|z-w\|.
+\]
+For the lower bound write $u^{a-1}(z-w)$ as the difference of the
+images minus $(u^{a-1}-v^{a-1})w$. The latter has norm at most
+$u^a-v^a\le\|H(z)-H(w)\|$. For the upper bound use
+$(u^{a-1}-v^{a-1})v\le u^{a-1}(u-v)$, since $1\le a\le2$.
+As $\|z-w\|\le2u$, Markov type applied to $H\circ F$ gives
+\[
+  \mathbb E d_k^2\le C_p M_p(X)^p k\,\mathbb E
+  \left[d_1^p\big(\|F(Z_1)\|+\|F(Z_0)\|\big)^{2-p}\right].
+\]
+H\"older and stationarity prove \eqref{weighted:step}.
+
+\subsection{A finite reversible chain for a signed matrix}
+\begin{proof}[Proof of Theorem~\ref{markov}]
+Use the factorization in Lemma~\ref{gap}. Keep its notation $b<1$
+for the curvature bound at $s$, and write $\beta_j=b'_j$ for the
+positive column weights. We may assume all nonzero entry phases
+belong to one finite group $G$ of roots of unity. Indeed we can first
+shrink $T$ slightly, giving strict scalar and regular bounds, and
+then approximate its phases. Over the reals take $G=\{1,-1\}$.
+In the complex case take the order even.
+
+Construct a joint distribution on an input and an output, each
+consisting of a vertex and a phase. The input weights are
+$\beta_j^2$, the output weights $a_i^2$, and the edge weights
+$\rho_{ij}=a_i\beta_j M_{ij}$ for $M_{ij}=|T_{ij}|$. The factorization
+inequalities ensure every vertex has nonnegative unused weight.
+Send each unused weight to a dummy vertex on the other side.
+Let $m$ be the resulting total edge weight and divide all weights
+by $m$. Given an edge with two ordinary endpoints, take
+a uniform output phase $\zeta\in G$ and input phase
+$\zeta\operatorname{phase}(T_{ij})$. On dummy edges take the two
+phases independently uniform.
+
+Let $K$ take conditional expectation from inputs to outputs and
+$K^*$ denote the reverse conditional expectation. Resampling the
+input conditionally on the output gives a reversible chain on
+inputs with transition $K^*K$. Start in stationarity. To a unit
+$x\in\ell_2^n(X)$ associate
+$F_x(j,\zeta)=\zeta x_j/\beta_j$, zero on the dummy. Direct summation
+gives
+\[
+  KF_x(i,\zeta)=\zeta(Tx)_i/a_i,\quad
+  K^*KF_x=F_{Rx},\quad V=1/m,
+\]
+with zero value at the respective dummy vertices. If $I,O$ denote
+the sampled endpoints, then
+\[
+ m\,\mathbb E\|F_x(I)-(KF_x)(O)\|^2
+       =\|Ux-V_{\rm out}Tx\|^2=\|Dx\|^2.
+\]
+Here $V_{\rm out}$ denotes the isometry called $V$ in the
+factorization. Indeed each ordinary edge contributes
+$\rho_{ij}\|\operatorname{phase}(T_{ij})x_j/\beta_j-(Tx)_i/a_i\|^2$,
+and the two kinds of dummy edge give exactly the two sets of spare
+coordinates. The triangle inequality for two conditionally independent
+input samples therefore gives $m\,\mathbb E d_1^2\le4\|Dx\|^2$.
+
+For $t^{2k}\le s$, Jensen's inequality conditional on the starting
+state and \eqref{weighted:step} give
+\[
+  (1-b)^2\le\|x-R^kx\|^2\le m\,\mathbb E d_k^2
+       \le C'_p M_p(X)^p k\,\|Dx\|^p .
+\]
+Thus $\|Dx\|$ is bounded below by a constant times $k^{-1/p}$.
+Use $a_0\|Dx\|^q\le1-\|Tx\|$ and the same ceiling choice as in
+Theorem~\ref{qgap}. This proves the estimate. The renorming assertion
+follows by applying it to $N=A+hQ$ as before.
+\end{proof}
+
+\section{Sharpness for a fixed norm}
+Even among uniformly curved norms the exponent in Theorem~\ref{qgap}
+is sharp in its fixed-norm assertion.
+
+\begin{thm}\label{sharp}
+For every pair $2\le q,r<\infty$ there is a uniformly curved norm
+$A$ of convexity power $q$ on a Banach space whose dual admits an
+equivalent norm of convexity power $r$, such that
+\[
+ 1-\D_A(t)\asymp (1-t)^{q(1-1/r)}\qquad (t\uparrow1).
+\]
+Here the subscript $A$ denotes the space with this norm.
+The space has Markov type $p=r/(r-1)$, so the fixed-norm exponent
+of Theorem~\ref{markov} is sharp as well. This holds over both scalar fields.
+\end{thm}
+\begin{proof}
+Set $p=r/(r-1)$ and $\alpha=q/p-1\ge0$. For $n\ge2$ put
+\[
+ A_n(x)^p=\sum_{i=1}^n |x_i|^p-(1-n^{-\alpha})\min_i |x_i|^p .
+\]
+This is the maximum of the $p$th powers of $n$ weighted $\ell_p$
+norms, each reducing the weight on one coordinate. Take their
+$\ell_2$ sum across $n$, with norm $A$. For the ordinary
+$\ell_2$ sum $B$ of the $\ell_p^n$ norms,
+$2^{-1/p} B\le A\le B$.
+
+\paragraph{Curvature and the dual.}
+We have $\D_B(t)\le t^{2/r}$. It suffices to amplify on
+each block since the outer sum is Euclidean. Interpolate the bounds
+$1$ and $t$ on $\ell_2^m(\ell_1^n)$ and $\ell_2^m(\ell_2^n)$ at
+$\theta=2/r$. Explicitly, in a unit input write each row as its
+$\ell_p$ length times an $\ell_p$-unit vector. Keep these lengths and
+the coordinate phases fixed and replace each nonzero coordinate
+modulus $u$ of a unit vector by $u^{p(1-z/2)}$. In a norming dual
+array use $\ell_r$ lengths, replacing each nonzero unit-vector modulus
+$v$ by $v^{rz/2}$. Keep zeros zero. At $z=\theta$ these are the
+original arrays. On the two boundary lines they have norm at most
+one in the corresponding spaces and duals. The three-lines theorem
+on their bilinear pairing after applying the matrix proves the bound.
+Use the complex estimate also for real data by restriction.
+Consequently $\D_A(t)\le 2^{1/p}t^{2/r}$.
+The dual has the equivalent ordinary $\ell_2$ sum of $\ell_r^n$
+norms, of power $r$ by Clarkson's inequality \cite{Clarkson} and the
+sum estimate above. Thus $B$ has smoothness power $p$ by duality
+\cite[Section~3]{IHP}, and has Markov type $p$ by \cite{NPSS}.
+Equivalence transfers that property to $A$.
+
+\paragraph{Uniform convexity of the blocks.}
+Take $x,y$ in the unit ball of $A_n$ and set $z=(x+y)/2$,
+$d=(x-y)/2$, $H_i=(|x_i|^p+|y_i|^p)/2$. Then $\sum H_i\le2$
+and $H_i\ge |d_i|^p$. Choose $j$ minimizing $|z_j|$,
+put $c=n^{-\alpha}$ and $D_i=H_i-|z_i|^p$. Since the average
+input cost with the reduced weight on any one coordinate is at most one,
+\[
+ 1-A_n(z)^p\ge\sum_{i\ne j}D_i+cD_j+
+                  (1-c)(H_j-\min_i H_i).
+\]
+For $H_i>0$ the scalar deficit satisfies
+\[
+  D_i\ge b_p H_i^{(p-2)/p}|d_i|^2
+       \ge b_p H_i^{-\alpha}|d_i|^q .
+\]
+Indeed on the segment between $x_i,y_i$ the Hessian of $|u|^p$,
+in one or two real dimensions, is bounded below away from $u=0$ by
+$p(p-1)(2H_i)^{(p-2)/p}$ times the identity. Integrate along the
+segment, splitting at zero if necessary. The second inequality uses
+$|d_i|\le H_i^{1/p}$. Terms with $H_i=0$ vanish.
+On $i\ne j$, H\"older gives
+\[
+ \bigg(\sum_{i\ne j}|d_i|^p\bigg)^{2/p}
+ \le 2^{(2-p)/p}\sum_{i\ne j,\, H_i>0} H_i^{(p-2)/p}|d_i|^2 .
+\]
+As $\|d\|_p^p\le 2$, this also controls the $q$th power.
+
+If $0<H_j\le8/n$, then $c\ge(H_j/8)^\alpha$, so
+$cD_j\ge b_p8^{-\alpha}|d_j|^q$. If $H_j>8/n$, then
+$\min H_i\le 2/n<H_j/4$. Using $H_j\le2$ and $H_j\ge|d_j|^p$ gives
+\[
+ cD_j+(1-c)(H_j-\min H_i)\ge
+       \big(cb_p+3(1-c)/4\big)2^{-\alpha}|d_j|^q.
+\]
+All constants are independent of $n$. Since
+$1-A_n(z)\ge(1-A_n(z)^p)/p$, we obtain convexity power $q$
+on the blocks and hence on their $\ell_2$ sum.
+
+\paragraph{Signed cube averages.}
+Represent odd functions $f(-\sigma)=-f(\sigma)$ on $\{-1,1\}^n$
+by choosing one value per antipodal pair. Let $F_j$ implement the
+flip in coordinate $j$ on odd functions. It is a signed permutation
+with no fixed positions since $n\ge2$. Form a matrix $T$ by
+stacking $(I+F_j)/(2\sqrt n)$ for $j=1,\ldots,n$ vertically and
+padding on the right by zero columns to make it square. The
+absolute values give ordinary averages with the same scaling, so
+the regular norm is one, with equality on constants before padding.
+On the original columns,
+\[
+ T^*T=\frac1{2n}\sum_{j=1}^n (I+F_j).
+\]
+The characters $\prod_{i\in S}\sigma_i$ for odd $|S|$ form an
+orthogonal basis here, since summing an even product over
+representatives gives half the full sum. Their eigenvalues are
+$1-|S|/n$, so $\|T\|=t_n=\sqrt{1-1/n}$.
+
+Test the amplification on $x_\sigma=\sigma$ in block $n$, with
+zeros on the padded coordinates. Oddness makes the signs consistent.
+Each unscaled edge average has one zero and $n-1$ signs. Thus
+\[
+ \D_A(t_n)\ge\left(\frac{n-1}{n-1+n^{-\alpha}}\right)^{1/p},
+ \qquad 1-\D_A(t_n)\le \frac{n^{-\alpha}}{n-1}.
+\]
+Since $1-t_n\asymp 1/n$, monotonicity on $[t_n,t_{n+1}]$ gives
+the upper bound on the deficit at every $t$ near one. Theorem~\ref{qgap}
+gives the other bound, since $1+\alpha=q(1-1/r)$.
+\end{proof}
+
+\paragraph{Changing the norm.}
+The same examples admit an arbitrarily small perturbation with a
+linear gap. Put $N_h=(A^2+hB^2)^{1/2}$ for $h>0$. For a unit input
+in the amplified $N_h$ norm, its squared $B$ length is at least
+$1/(1+h)$. By the bound for $B$,
+\[
+  \D_{N_h}(t)^2\le 1-\frac h{1+h}(1-t^{4/r}).
+\]
+Since $B\le 2^{1/p} A$, the norms $N_h$ approach $A$ in distortion.
+Whether a linear gap is always available by such a small change is
+a separate question.
+
+\paragraph{Without a power assumption on the given norm.}
+Even on a space isomorphic to Hilbert space, a uniformly convex
+norm can have a deficit smaller than every power near one. In the
+construction take $p=2$ and replace $n^{-\alpha}$ by $e^{-n}$.
+Each block remains uniformly convex as a finite maximum of
+nondegenerate Euclidean norms. Uniformity at each fixed distance
+$d>0$ follows on the tail from
+$(1-1/n)\|x\|_2^2\le A_n(x)^2\le\|x\|_2^2$.
+Indeed the squared Euclidean midpoint length for two $A_n$ unit
+ball vectors at $A_n$ distance at least $d$ is at most
+$(1-1/n)^{-1}-d^2/4$. The finitely many remaining blocks have a
+common positive gap at $d$. Their full $\ell_2$ sum is uniformly
+convex by the coordinate argument preceding Lemma~\ref{gap}, and
+is uniformly curved by Hilbert comparison. But the same cube
+test gives $1-\D_A(t_n)\le e^{-n}/(n-1)$, which by monotonicity
+gives the assertion.
+
+\section{The opposite endpoint on binary tree spaces}
+\label{sec:tree}
+
+We now turn to $t\downarrow0$. This section is independent of the
+one-scale argument. On the real tree spaces of \cite{Separation} we
+can compute the curvature modulus and compare it with martingale
+type at each finite length. In particular a strict gap between
+Markov and martingale type is possible even under power-type
+uniform curvature.
+
+\subsection{A general lower test}
+Write $\mathfrak t_{u,n}(X)$ for the least constant $C$ in
+\[
+  \mathbb E\Big\|\sum_{i=1}^n d_i\Big\|^u
+         \le C^u\sum_{i=1}^n\mathbb E\|d_i\|^u
+\]
+for $X$-valued martingale differences with finite $u$th moments.
+Martingale type $u$ means that the constants are bounded in $n$.
+The connection with amplifying Haar matrices is classical. See
+Wenzel \cite[Theorems~3--4]{Haar} on Haar and martingale type.
+Here a direct matrix argument also handles nonbinary filtrations.
+
+\begin{lem}\label{tree:test}
+For every Banach space over either field and every $n\ge1$,
+\[
+  \mathfrak t_{2,n}(X)\le2\sqrt n\,\D_X(1/(2\sqrt n)).
+\]
+\end{lem}
+\begin{proof}
+First work on the terminal atoms of a finite filtration, omitting
+null atoms. Write $E_i$ for conditional expectation at time $i$ and
+$P_i=E_i-E_{i-1}$. On the Hilbert direct sum of $n$ copies of scalar
+$L_2$ use $S(f_1,\ldots,f_n)=\sum_iP_if_i$. Its norm is at most
+one by orthogonality of ranges. Identify weighted $L_2$ with Euclidean
+space by multiplying by the positive square roots of the atom masses.
+The matrix $|P_i|$ is dominated by $E_i+E_{i-1}$ in these coordinates,
+so $\|S\|_{\reg}\le2\sqrt n$ by Cauchy--Schwarz. Append zero rows
+and test $S/(2\sqrt n)$ on the tuple $(d_i)$, using $P_i d_i=d_i$.
+
+For an arbitrary filtration approximate each $d_i$ by a simple
+$f_i$ measurable at time $i$. With $\mathcal G_i=\sigma(f_1,\ldots,f_i)$,
+the differences $\mathbb E[d_i\mid\mathcal G_i]$ are centered over
+$\mathcal G_{i-1}$ by the tower law and differ from $d_i$ in $L_2$
+by at most $2\|d_i-f_i\|_{L_2}$. Pass to the limit at fixed $n$.
+\end{proof}
+
+\subsection{Tree norms and the finite-length formula}
+Fix $1<p\le2$, write $p'=p/(p-1)$ and use $b\ge2$ an integer and
+$0<\sigma<1/p'$. All comparisons below may depend on $p,b,\sigma$.
+Use the following definitions from \cite[Sections~2 and 7]{Separation}.
+For $d$ a power of $b$, including one, a vector $x$ is a real array
+on all sign strings of length less than $d$. Set $H(x)=\|x\|_p$.
+The root tree has height $d$. In each tree $P$ of height $L>1$,
+divide its levels into $b$ consecutive bins of $L/b$ levels.
+Take as children all subtrees of height $L/b$ starting at the first
+level of each bin, and continue recursively down to height one.
+For $P$ rooted at $v$ let
+\[
+ R_P(x)=L^{-1/p'}\max_{s,I}
+       \Big|\sum_{i\in I}s_i x_{v s_{<i}}\Big|,
+ \qquad B_d(x)^p=\sum_P L_P^{p\sigma}R_P(x)^p.
+\]
+Here $L_P$ is the height, $s\in\{-1,1\}^{L_P}$, $s_{<i}$ is its
+prefix of length $i-1$, juxtaposition is concatenation, and $I$
+is a consecutive interval of levels. The sum includes all members
+of the hierarchy. For $0<\theta<1$ put
+\[
+ S_a(x)^p=\inf_{x=y+z}\{H(y)^p+a B_d(z)^p\},\qquad
+ B_{d,\theta}(x)^p=\theta(1-\theta)
+       \int_0^\infty S_a(x)^p a^{-\theta}\,\frac{da}a .
+\]
+Use $B_{d,1}=B_d$. Denote these blocks by $E_{d,\theta}$.
+
+\begin{thm}\label{tree:profile}
+For any nonempty finite or countable list $(d_j,\theta_j)$ as above,
+form $Y$ by taking the $\ell_p$ sum with infinitely many copies
+of each listed block. Put $\lambda_j=\sigma\theta_j$. Then
+\begin{equation}\label{tree:eq}
+  \D_Y(n^{-1/2})\asymp
+  \frac{\mathfrak t_{2,n}(Y)}{\sqrt n}\asymp
+  n^{-1/p'}\,L(n),\qquad
+  L(n)=\sup_j\min(n,d_j)^{\lambda_j}.
+\end{equation}
+The estimate holds for every integer $n\ge1$, taking $\D_Y(1)=1$. The upper bound
+on $\D_Y$ holds with any positive multiplicities.
+\end{thm}
+\begin{proof}
+\textbf{Lower bound by successive paths.}
+We record the two elementary comparisons
+\[
+  B_{d,\theta}(e_v)\lesssim 1,\qquad
+  B_{d,\theta}(x)\ge 2^{-1/p'} L_P^{\sigma\theta}R_P(x).
+\]
+For the first, $B_d(e_v)^p$ is bounded by the geometric series of
+$L^{p(\sigma-1/p')}$ over the heights. For the second,
+$H\ge R_P$ and $B_d\ge L_P^\sigma R_P$, so $S_a(x)^p$ is at least
+$2^{1-p}\min(1,aL_P^{p\sigma})R_P(x)^p$ by the triangle inequality.
+For $0<\theta<1$ integrate using
+$\theta(1-\theta)\int_0^\infty\min(1,au)a^{-\theta}da/a=u^\theta$
+also for the first bound. At $\theta=1$ both bounds follow directly
+from $B_{d,1}=B_d$.
+
+Fix $j$. Let $\ell$ be the largest power of $b$ no greater than
+$\min(n,d_j)$ and $k=\lfloor n/\ell\rfloor$. Use $k$ successive
+independent groups of $\ell$ fair signs, one fresh copy of the
+block per group. On a subtree of height $\ell$ rooted at $v$
+take the successive martingale differences $s_i e_{v s_{<i}}$.
+Pad the remaining times by zeros. In each copy the final sum has
+$R_P=\ell^{1/p}$ on every outcome. The total endpoint has norm at
+least $2^{-1/p'} k^{1/p}\ell^{1/p+\lambda_j}$, while the
+quadratic cost is at most a constant times $\sqrt{k\ell}$.
+Since $k\ell\ge n/2$ and $\ell\ge\min(n,d_j)/b$, taking the
+supremum and applying Lemma~\ref{tree:test} gives both lower bounds.
+
+\noindent\textbf{Changing the outer exponent.}
+For a regular contraction $T$ of scalar norm at most $t$, put
+$\tau=t^{2/p'}$. It suffices to bound the amplification on
+$\ell_p(Y)$ of all real matrices $S$ satisfying
+$\||S|\|_{p\to p}\le1$ and $\|S\|_{p\to p}\le\tau$ by the proposed
+bound. This is immediate for $p=2$. Otherwise, for $y=Tx$ in
+amplified notation and $\epsilon>0$, set
+\[
+ u_i=\|y_i\|+\epsilon,\quad v=|T|^\top u+\epsilon\mathbf1,\qquad
+ S=\operatorname{diag}(u^{2/p-1})\,T\,
+                 \operatorname{diag}(v^{1-2/p}).
+\]
+To see the scalar bounds, interpolate
+$\operatorname{diag}(u^{1-z})T\operatorname{diag}(v^{z-1})$
+between $\ell_1$ at $\Re z=0$, where the column sums in modulus
+are at most one, and $\ell_2$ at $\Re z=1$, where the bound is $t$.
+At $z=2/p'$ this gives the claimed $\ell_p$ bound.
+Use the same argument with $|T|$ for the regular bound. This
+scalar interpolation uses complex scalars, with the original
+Euclidean operator norm unchanged.
+If the desired $\ell_p$ amplification bound is $B$, testing on
+$(v_j^{2/p-1}x_j)_j$ gives
+\[
+  \sum_i u_i^{2-p}\|y_i\|^p
+     \le B^p \sum_j v_j^{2-p}\|x_j\|^p
+     \le B^p\|v\|_2^{2-p}\|x\|_{\ell_2(Y)}^p.
+\]
+Let $\epsilon\downarrow0$, use $\limsup\|v\|_2\le\|y\|_{\ell_2(Y)}$
+and cancel when $y\ne0$.
+
+\noindent\textbf{Estimating the original blocks.}
+We apply the heaviest-continuation construction of
+\cite[Section~7.1]{Separation} separately to the entries of a
+deterministic tuple. Take $t=n^{-1/2}$ and a power $m$ of $b$
+in $[n,bn)$. For one array $x$ and each $P$ of height $L$
+we construct $y_P$ supported on $P$ and a number $U_P\ge0$ such that
+\begin{align}
+ H(y_P)&\le U_P,\qquad
+ R_P(x-y_P)\lesssim m^{-1/p'}U_P,\notag\\
+ \sum_P L_P^{p\sigma}U_P^p&\lesssim
+               \min(m,d)^{p\sigma}B_d(x)^p.\label{tree:budget}
+\end{align}
+For $L<m$ take the restriction to $P$ and its $H$ norm.
+Otherwise divide $P$ into $m$ bins of height $h=L/m$, each
+partitioned into subtrees $Q$ of height $h$ in the hierarchy.
+Regard these $Q$ as vertices in an $m$-level tree, with successors
+obtained by extending the prefix through a bin by $h$ signs.
+Use dummy successors after the last bin. Give each $Q$ mass
+$R_Q(x)^p$ and each dummy zero mass. Let $U_P^p$ be the total
+mass. At each $Q$ choose a successor of greatest descendant mass,
+including its own. If its extension is $a$, set
+\[
+  z_Q=h^{-1/p'}\sum_{l=1}^h a_l x_{w a_{<l}},\qquad
+  (y_P)_{w a_{<l}}=h^{-1/p}a_l z_Q
+\]
+where $w$ is the root of $Q$. Set the remaining coordinates to zero.
+Thus $H(y_P)^p=\sum_Q|z_Q|^p\le U_P^p$.
+
+A complete bin following the chosen successor contributes zero
+to the difference along the tested path. Each different choice
+contributes at most $2m^{-1/p'}R_Q(x)$ and reduces the available
+mass by a factor at least two. Hence the sum of $R_Q(x)$ at such
+choices is at most $U_P/(1-2^{-1/p})$. There are at most two
+partial bins, each obeying the same individual bound.
+For the sum in \eqref{tree:budget}, when $L\ge m$ each $Q$ is
+counted at most once with weight $(mL_Q)^{p\sigma}$. For $L<m$
+use the partition at each height and sum the geometric series,
+using $H\le B_d$ from the singleton terms.
+
+For input arrays $x_j$ construct $y_{j,P},U_{j,P}$ as above.
+Then
+\[
+ R_P\left(\sum_j S_{ij}x_j\right)\le
+ H\left(\sum_j S_{ij}y_{j,P}\right)
+   +C m^{-1/p'}\sum_j|S_{ij}|U_{j,P}.
+\]
+Take the $\ell_p$ norm in $i$. The first term costs at most
+$\tau\|(U_{j,P})_j\|_p$ by summing the scalar estimate over the
+coordinates of $H$, and the second costs at most $C m^{-1/p'}$
+times the same quantity. Sum the $p$th powers with weights
+$L_P^{p\sigma}$ and use \eqref{tree:budget}. Since
+$\tau=n^{-1/p'}$, the amplification bound on the $B_d$ block
+is $C'\tau\min(n,d)^\sigma$.
+
+\noindent\textbf{Interpolation and summation.}
+If the bounds on $H,B_d$ are respectively $u,v>0$, apply $S$ to
+the two parts of nearly minimizing decompositions to obtain
+\[
+ \sum_i S_a((Sx)_i)^p\le u^p
+                        \sum_j S_{a(v/u)^p}(x_j)^p .
+\]
+Changing variables gives the bound $u^{1-\theta}v^\theta$ on
+$B_{d,\theta}$ for $0<\theta<1$. At $\theta=1$ use $v$ directly. Insert $u=\tau$ and
+$v=C'\tau\min(n,d)^\sigma$. The resulting uniform bound sums over
+the $\ell_p$ blocks of $Y$. Changing the outer exponent as above
+proves the remaining inequality in \eqref{tree:eq}.
+\end{proof}
+
+\subsection{Which endpoints agree?}
+Adopt the parameters $b,\sigma$ of \cite[Proposition~3]{Separation}
+for the rest of the section. We specify where the results of that
+paper enter. Its walk estimate and interpolation give
+$M_p(Y)\le K_p^{\sup_j\theta_j}$ for some finite $K_p$.
+Its martingale estimate \cite[Section~7.3]{Separation} gives
+\[
+  \mathfrak t_{r,n}(Y)\asymp
+    \sup_j\min(n,d_j)^{(\lambda_j-\rho)_+},\qquad
+       1<r\le p,\quad \rho=1/r-1/p.
+\]
+Both apply with any positive multiplicities. Neither result is used
+in the proof of Theorem~\ref{tree:profile}.
+
+\begin{cor}\label{tree:end}
+For these sums, even without repetitions, and $1<r\le p$,
+\[
+ \D_Y(t)=O(t^{2-2/r})\quad\Longleftrightarrow\quad
+ \sup_j d_j^{(\lambda_j-\rho)_+}<\infty\quad\Longleftrightarrow\quad
+ Y\text{ has martingale type }r .
+\]
+For an infinite sum, the largest possible curvature power in the
+sense of a supremum is $2-2/p_{\rm m}(Y)$, where $p_{\rm m}$ is
+the supremal martingale type exponent. It is attained exactly when
+martingale type is attained there.
+\end{cor}
+\begin{proof}
+For sufficiency in the first equivalence use $L(n)\lesssim n^\rho$
+and the upper bound in Theorem~\ref{tree:profile}. Monotonicity
+fills the intervals between consecutive $n^{-1/2}$. For necessity
+take $n=d_j$ in the single path test, which needs only one copy
+of that block, and apply Lemma~\ref{tree:test}. The second equivalence
+follows from the quoted martingale estimate. An infinite sum contains
+$\ell_p$ isometrically by choosing one vector per summand. Independent
+signs times different unit vectors exclude larger martingale type
+and give $\mathfrak t_{2,n}\ge n^{1/p-1/2}$, excluding a power above
+$2/p'$ by Lemma~\ref{tree:test}.
+\end{proof}
+
+The multiplicity qualification in \eqref{tree:eq} matters.
+For $p<2$, even an infinite sum with one block at each consecutive
+height can violate its lower bound. Choose the positive
+$\lambda_j\le\sigma$ in successive constant stretches.
+End stretch $k$ at a height $d$ with $d^{\lambda_j}\ge k$.
+The finite head through this block has curvature modulus at most
+$C_k t$ by Hilbert comparison. Choose $n_k>d$ so large that
+$C_kn_k^{-1/2}\le n_k^{-1/p'}$.
+Keep all subsequent $\lambda_j\le\log 2/\log n_k$, decreasing at
+the start of the next stretch if necessary. This induction is possible
+since every fixed positive power grows unboundedly. At $t=n_k^{-1/2}$
+the tail has modulus at most a constant times $n_k^{-1/p'}$ by the
+upper bound of Theorem~\ref{tree:profile}. The full sum has the same
+bound by comparison of the two-summand $\ell_p$ and $\ell_2$ norms,
+yet $L(n_k)\ge k$.
+
+\subsection{Prescribing a common loss}
+The function $L$ in \eqref{tree:eq} is nondecreasing, lies between
+$1$ and $n^\sigma$, and $\log L(n)/\log n$ is nonincreasing for
+$n\ge2$. Conversely every function with these properties occurs
+up to a factor $b^\sigma$. Indeed take every height $d=b^j\ge b$
+and use $\lambda_j=\log L(d)/\log d$. Unless $L\equiv1$ these
+numbers are positive, and the constant case uses just height one.
+For $d\le n$ each term is at most $L(n)$ by monotonicity and for
+$d>n$ use the decreasing logarithmic quotient. The largest $d\le n$
+gives a lower bound $b^{-\sigma} L(n)$ for $n\ge b$, and smaller
+$n$ are immediate.
+
+Here is a simultaneous consequence for the examples of
+\cite[Section~7.4]{Separation}. Given $\epsilon>0$, take
+$0<\theta_0<1$ with $K_p^{\theta_0}\le1+\epsilon$.
+For $(1/p+\sigma\theta_0)^{-1}<r\le p$ put $\rho=1/r-1/p$.
+Let $w(n)\ge1$ be nondecreasing and unbounded with
+$\log w(n)/\log n$ eventually nonincreasing to zero. At all
+sufficiently large powers $d=b^j$ use
+$\lambda_j=\rho+\log w(d)/\log d<\sigma\theta_0$.
+With infinite repetitions we have
+\[
+ M_p(Y)\le1+\epsilon,\qquad
+ \mathfrak t_{r,n}(Y)\asymp w(n)\ (n\to\infty),\qquad
+ \D_Y(t)\asymp t^{2-2/r} w(\lfloor t^{-2}\rfloor)
+                    \quad(t\downarrow0).
+\]
+Indeed the same comparison at neighboring heights gives, as $n\to\infty$,
+$L(n)\asymp n^\rho w(n)$ and
+$\sup_j\min(n,d_j)^{\lambda_j-\rho}\asymp w(n)$.
+Pass between integer scales using monotonicity and
+$w(n+1)/w(n)\le((n+1)/n)^{\log w(n)/\log n}$ for large $n$.
+One copy at each of these consecutive heights also suffices,
+since at the largest available $d\le n$ a single path already
+gives the lower bound up to constants.
+For a closed endpoint $r<p$ instead take the constant
+$\lambda_j=\rho$. Thus the same loss can occur at the martingale
+and curvature endpoints while the Markov constant stays
+arbitrarily close to one.
+
+\section*{Proof coverage and contributions}
+The companion Python programs check finite dilations, the
+two-dimensional obstruction, the signs of the discrete Hilbert
+transform, the dual identity, signed cube witnesses, the reversible lift and finite tree estimates. They mix exact
+rational checks and numerical tests, identified in their output.
+They do not prove the passage to unbounded dimensions, the
+renorming theorems or the estimates for general Banach spaces.
+The \href{https://github.com/WillyNilsson/OneScaleCurvature}{companion repository}
+contains the manuscript and the checks. The general theorems are proved
+in the text.
+
+Willy Nilsson directed the research and takes responsibility for this
+article. OpenAI ChatGPT and Codex contributed substantially to the
+mathematical arguments, writing, critical review and computational
+checks. The article makes no claim of historical priority.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{P} G. Pisier, \href{https://arxiv.org/abs/0802.0476}{Complex interpolation between Hilbert, Banach and operator spaces}, arXiv:0802.0476, Section 2.
+\bibitem{W} J. Wenzel, \href{https://arxiv.org/abs/math/9710204}{Superreflexivity and $J$-convexity of Banach spaces}, arXiv:math/9710204, Section 1.
+\bibitem{E} P. Enflo, \href{https://doi.org/10.1007/BF02762802}{Banach spaces which can be given an equivalent uniformly convex norm}, Israel J. Math. 13 (1972), 281--288.
+\bibitem{Clarkson} J. A. Clarkson, \href{https://doi.org/10.1090/S0002-9947-1936-1501880-4}{Uniformly convex spaces}, Trans. Amer. Math. Soc. 40 (1936), 396--414.
+\bibitem{NPSS} A. Naor, Y. Peres, O. Schramm and S. Sheffield,
+\href{https://doi.org/10.1215/S0012-7094-06-13415-4}{Markov chains in smooth Banach spaces and Gromov-hyperbolic metric spaces},
+Duke Math. J. 134 (2006), 165--197. Numbering follows
+\href{https://arxiv.org/abs/math/0410422}{arXiv:math/0410422}.
+\bibitem{LMX} C. Le Merdy and Q. Xu,
+\href{https://arxiv.org/abs/1103.2874}{Strong $q$-variation inequalities for analytic semigroups}, arXiv:1103.2874 (2011).
+\bibitem{Naor} A. Naor, \href{https://doi.org/10.2478/agms-2014-0001}{Comparison of metric spectral gaps}, Anal. Geom. Metr. Spaces 2 (2014), 1--52. Numbering follows \href{https://arxiv.org/abs/1308.2851}{arXiv:1308.2851}.
+\bibitem{Hamad} S. Hamad, \href{https://hexagonmath.org/2612.02179v2}{Coarse embeddings of graphs of large girth into a superreflexive Banach space}, Hexagon preprint 2612.02179v2 (2026).
+\bibitem{IHP} G. Pisier, \href{https://webusers.imj-prg.fr/~gilles.pisier/ihp-pisier.pdf}{Martingales in Banach Spaces (in connection with Type and Cotype)}, IHP course (2011), Theorem~3.37.
+\bibitem{Ball} K. Ball, \href{https://doi.org/10.1007/BF01896971}{Markov chains, Riesz transforms and Lipschitz maps}, Geom. Funct. Anal. 2 (1992), 137--172.
+\bibitem{Haar} J. Wenzel, \href{https://arxiv.org/abs/math/9508207}{Vector-valued Walsh--Paley martingales and geometry of Banach spaces}, arXiv:math/9508207 (1995).
+\bibitem{Separation} W. Nilsson, \href{https://certxiv.org/abs/certxiv:2612.00213v2}{Different critical exponents for Markov type and martingale type}, certXiv:2612.00213v2 (2026).
+\bibitem{CurvedDraft} W. Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/blob/1a49df7b61e5cb1547ee68a9116ca8ecd73f6e8c/banach-geometry/embeddings/papers/curved.pdf}{Curved norms, products of contractions and maps of spheres}, research draft (2026).
+\end{thebibliography}
+\end{document}

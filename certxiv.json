@@ -1,0 +1,24 @@
+{
+  "checks": [
+    {
+      "run": "verify.py",
+      "timeout_seconds": 180
+    },
+    {
+      "run": "verify_cube.py",
+      "timeout_seconds": 180
+    },
+    {
+      "run": "verify_scalar.py",
+      "timeout_seconds": 180
+    },
+    {
+      "run": "verify_tree.py",
+      "timeout_seconds": 180
+    },
+    {
+      "run": "verify_walk.py",
+      "timeout_seconds": 180
+    }
+  ]
+}
