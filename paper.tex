@@ -54,12 +54,12 @@ of regular contractions. A near extremizer for a matrix in a uniformly
 convex space is nearly fixed by the product of its scalar adjoint
 and itself. Taking powers then transfers a strict gap at one scale
 to every scale below one. If the space and its dual admit norms of
-convexity powers $q$ and $r$, the approximating norm can be
+convexity powers $q,r\ge2$, the approximating norm can be
 chosen so that the gap at scale $t$ is bounded below by a positive
 multiple of $(1-t)^{q(1-1/r)}$.
 This power is sharp for a fixed norm of convexity power $q$.
-The estimate also holds with exponent $q/p$ under Markov type $p$
-in place of the dual renorming assumption. At the opposite endpoint
+For $q\ge2$, Markov type $p$ gives the exponent $q/p$ without
+the dual assumption. The real line has exact linear gap. At the opposite endpoint
 we compute the curvature modulus on a family of binary tree spaces.
 Its critical power and the loss at that power reflect martingale
 type even when the Markov type exponent is strictly larger.
@@ -68,7 +68,7 @@ type even when the Markov type exponent is strictly larger.
 
 \section{Statement}
 For a real or complex Banach space $X$, use Pisier's finite matrix
-formula \cite[(2.2)]{P}
+formula \cite[(2.2), p.~13]{P}
 \[
  \D_X(t)=\sup\{\norm{T_X}: \norm T\le t,\ \norm T_{\reg}\le1\},
  \qquad T_X=T\otimes I_X .
@@ -316,7 +316,9 @@ of squares. Thus the squared norm of the midpoint is at most
 \[
   1-J^2/4-A_0\sum_i m_i^2d_i^q\le1-J^2/4-A_0 W^q,
 \]
-by the parallelogram law and $\sum m_i^2\le1$. Since $J$ or $W$ is
+by the parallelogram law and Jensen's inequality for $u\mapsto u^{q/2}$
+with weights $m_i^2$ and the remaining weight at zero. Here we need
+$q\ge2$. Since $J$ or $W$ is
 at least $d/2$ and $d/2\le1$, we obtain convexity power $q$ with
 constant $a_0=2^{-q-1}\min(1/4,A_0)$. The same argument applies to
 any auxiliary norm on the dual.
@@ -392,15 +394,50 @@ Markov and martingale type have different critical exponents. We
 make no curvature assumption about those examples here.
 
 \begin{thm}\label{markov}
-Let $A$ be a curved norm on $X\ne0$ with $M_p(X,A)<\infty$.
-If an equivalent norm has convexity power $q$, then for each
-$\eta>0$ there is a norm $A\le N\le(1+\eta)A$ with
+Let $A$ be a curved norm on $X\ne0$ with $M_p(X,A)<\infty$
+for $1<p\le2$. Suppose an equivalent norm has convexity power
+$q\ge2$. For every $\eta>0$ there is a norm $A\le N\le(1+\eta)A$
+such that, for some $C>0$ depending on $N$,
 \[
-  1-\D_{(X,N)}(t)\ge C(1-t)^{q/p}\qquad (0<t<1)
+  1-\D_{(X,N)}(t)\ge C(1-t)^{q/p}\qquad (0<t<1).
 \]
-for some $C>0$ that may depend on $N$. If $A$ itself has convexity
-power $q$, one can take $N=A$.
+If $A$ itself has convexity power $q$, one can take $N=A$.
 \end{thm}
+
+\paragraph{The exceptional dimension.}
+Version 1 omitted $q\ge2$ in Theorem~\ref{markov}. On the real line
+every norm is a multiple of the absolute value, so $\D(t)=t$ by
+the scalar formula and the test $[t]$. The closed-ball modulus is
+$\delta(d)=d/2$, attained at $1,1-d$ in the usual norm. Indeed
+$|u+v|+|u-v|=2\max(|u|,|v|)$. Thus $q=3/2$ is a convexity power.
+The line has Markov type $2$ with constant one, by applying
+$1-\lambda^k\le k(1-\lambda)$ to the spectrum of the reversible
+transition operator in the stationary $L_2$ space. With $p=2$,
+the ratio $(1-t)/(1-t)^{3/4}$ tends to zero as $t\uparrow1$.
+This corrects the quantitative statement. Theorem~\ref{main} is unchanged.
+
+Here is a direct check that this issue is confined to the real line.
+Suppose a norm of convexity power $q$ on a space of real dimension
+at least two has modulus constant $a>0$. Work over the reals.
+Choose a unit vector $x$, a real norming functional $f$ for $x$ and
+a unit vector $y\in\ker f$. For $s\in[0,1]$ set
+$g(s)=\|x+sy\|$ and $u_s=(x+sy)/g(s)$. Then $1\le g\le2$ and
+$f(u_s)=1/g(s)$. Hence $|g(s)-g(t)|\le4\|u_s-u_t\|$ and
+$|s-t|\le6\|u_s-u_t\|$ by subtracting $g(s)u_s$ and $g(t)u_t$.
+With $g_i=g(i/m)$ the midpoint estimate at $s=(i-1)/m$ and
+$t=(i+1)/m$ gives
+\[
+  g_{i-1}+g_{i+1}-2g_i
+   \ \ge\ 2\min(g_{i-1},g_{i+1})\,a\|u_s-u_t\|^q
+   \ \ge\ 2a(3m)^{-q}.
+\]
+The first inequality separates the excess length along the longer
+vector as in the proof of Theorem~\ref{main}. Summing for
+$1\le i<m$ gives at most $2/m$ on the left since $g$ is
+$1$-Lipschitz. Letting $m\to\infty$ forces $q\ge2$.
+Thus for any convexity power $1\le q<2$ the exact gap is $1-t$
+in every norm. In particular the exponent $\max\{1,q/p\}$ works
+throughout $q\ge1$.
 
 \subsection{The cost of a long step}
 Let $F$ be any map from the states of a finite stationary reversible
@@ -481,9 +518,13 @@ state and \eqref{weighted:step} give
        \le C'_p M_p(X)^p k\,\|Dx\|^p .
 \]
 Thus $\|Dx\|$ is bounded below by a constant times $k^{-1/p}$.
-Use $a_0\|Dx\|^q\le1-\|Tx\|$ and the same ceiling choice as in
-Theorem~\ref{qgap}. This proves the estimate. The renorming assertion
-follows by applying it to $N=A+hQ$ as before.
+First suppose $A$ has convexity power $q\ge2$. Then the sum
+estimate gives $a_0\|Dx\|^q\le1-\|Tx\|$. Use the ceiling choice of
+Theorem~\ref{qgap} to obtain the bound in $A$. Otherwise apply this
+argument in $N=A+hQ$ with $Q\le A$ an equivalent norm of that power.
+For $h\le\eta$ sufficiently small this norm is curved as in
+Theorem~\ref{main}, has power $q$ by the perturbation estimate and
+satisfies $M_p(X,N)\le(1+h)M_p(X,A)$.
 \end{proof}
 
 \section{Sharpness for a fixed norm}
@@ -845,9 +886,10 @@ proves the remaining inequality in \eqref{tree:eq}.
 \subsection{Which endpoints agree?}
 Adopt the parameters $b,\sigma$ of \cite[Proposition~3]{Separation}
 for the rest of the section. We specify where the results of that
-paper enter. Its walk estimate and interpolation give
+paper enter. Its walk estimate and interpolation
+\cite[Section~7.3, (38), p.~21]{Separation} give
 $M_p(Y)\le K_p^{\sup_j\theta_j}$ for some finite $K_p$.
-Its martingale estimate \cite[Section~7.3]{Separation} gives
+Its martingale estimate \cite[Section~7.3, (39), p.~21]{Separation} gives
 \[
   \mathfrak t_{r,n}(Y)\asymp
     \sup_j\min(n,d_j)^{(\lambda_j-\rho)_+},\qquad
@@ -940,13 +982,16 @@ arbitrarily close to one.
 \section*{Proof coverage and contributions}
 The companion Python programs check finite dilations, the
 two-dimensional obstruction, the signs of the discrete Hilbert
-transform, the dual identity, signed cube witnesses, the reversible lift and finite tree estimates. They mix exact
+transform, the dual identity, signed cube witnesses, the real-line
+counterexample, the reversible lift and finite tree estimates. They mix exact
 rational checks and numerical tests, identified in their output.
 They do not prove the passage to unbounded dimensions, the
 renorming theorems or the estimates for general Banach spaces.
 The \href{https://github.com/WillyNilsson/OneScaleCurvature}{companion repository}
 contains the manuscript and the checks. The general theorems are proved
-in the text.
+in the text. The automated review of
+\href{https://certxiv.org/abs/certxiv:2612.00218v1}{version 1}
+identified the missing exponent condition and the real-line example.
 
 Willy Nilsson directed the research and takes responsibility for this
 article. OpenAI ChatGPT and Codex contributed substantially to the

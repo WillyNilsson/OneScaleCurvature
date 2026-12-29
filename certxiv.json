@@ -19,6 +19,10 @@
     {
       "run": "verify_walk.py",
       "timeout_seconds": 180
+    },
+    {
+      "run": "verify_line.py",
+      "timeout_seconds": 180
     }
   ]
 }
